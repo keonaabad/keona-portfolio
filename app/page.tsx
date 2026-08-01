@@ -28,6 +28,8 @@ import {
 } from "react-icons/si";
 import { TbApi, TbArrowsExchange, TbDevices } from "react-icons/tb";
 import { CopyEmail } from "./copy-email";
+import { Preloader } from "./preloader";
+import { ProjectGallery } from "./project-gallery";
 import { SiteEffects } from "./site-effects";
 
 const navigation = [
@@ -69,44 +71,6 @@ const experience = [
     summary:
       "Helped students debug web applications and build stronger foundations in HTML, CSS, JavaScript, and browser-based development.",
     tags: ["JavaScript", "HTML", "CSS", "Mentoring"],
-  },
-] as const;
-
-const projects = [
-  {
-    number: "01",
-    title: "Run for Your Life",
-    type: "Full-stack multiplayer application",
-    description:
-      "A real-time multiplayer application built across the client, API, database, and WebSocket layers, with Jest coverage for core behavior.",
-    tags: ["React", "Node.js", "Express", "MySQL", "WebSockets", "Jest"],
-    status: "Open source",
-    href: "https://github.com/Run-For-Your-Life",
-  },
-  {
-    number: "02",
-    title: "Font Replacer",
-    type: "Production Figma plugin",
-    description:
-      "A subscription product serving real customers. I work across engineering operations, delivery, analytics, billing, support, recurring revenue, and automation.",
-    tags: [
-      "Figma plugin",
-      "Subscription software",
-      "Product ops",
-      "Automation",
-    ],
-    status: "Open source",
-    href: "https://github.com/chrisabad/figma-plugin-font-replacer",
-  },
-  {
-    number: "03",
-    title: "SaaS Intelligence Dashboard",
-    type: "Upcoming build",
-    description:
-      "A new portfolio project focused on turning subscription-product data into a clear, useful operating view. We’ll build it together next.",
-    tags: ["Full stack", "SaaS analytics", "Product engineering"],
-    status: "Up next",
-    href: null,
   },
 ] as const;
 
@@ -186,45 +150,6 @@ function ToolList({
   );
 }
 
-function ProjectCard({ project }: { project: (typeof projects)[number] }) {
-  const content = (
-    <>
-      <div className="project-topline">
-        <span>{project.number}</span>
-        <span className="project-status">{project.status}</span>
-      </div>
-      <div className="project-copy">
-        <p className="project-type">{project.type}</p>
-        <h3>{project.title}</h3>
-        <p>{project.description}</p>
-      </div>
-      <div className="project-footer">
-        <TagList items={project.tags} />
-        {project.href ? (
-          <ArrowUpRight aria-hidden="true" />
-        ) : (
-          <span className="project-note">Details soon</span>
-        )}
-      </div>
-    </>
-  );
-
-  return project.href ? (
-    <a
-      className="project-card"
-      href={project.href}
-      target="_blank"
-      rel="noreferrer"
-      data-track={`Project Opened: ${project.title}`}
-      aria-label={`${project.title} — open project link`}
-    >
-      {content}
-    </a>
-  ) : (
-    <article className="project-card">{content}</article>
-  );
-}
-
 export default function Home() {
   const personSchema = {
     "@context": "https://schema.org",
@@ -261,6 +186,7 @@ export default function Home() {
 
   return (
     <>
+      <Preloader />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
@@ -452,11 +378,7 @@ export default function Home() {
               GitHub profile <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           </div>
-          <div className="project-grid">
-            {projects.map((project) => (
-              <ProjectCard project={project} key={project.number} />
-            ))}
-          </div>
+          <ProjectGallery />
         </section>
 
         <section
