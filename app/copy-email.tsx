@@ -17,18 +17,23 @@ export function CopyEmail() {
   }
 
   return (
-    <button
-      className="contact-link"
-      type="button"
-      onClick={copyEmail}
-      aria-label={copied ? "Email copied" : `Copy ${email} to clipboard`}
-    >
-      <Mail aria-hidden="true" />
-      <span>{email}</span>
-      <span className="sr-only" aria-live="polite">
-        {copied ? "Email copied to clipboard" : ""}
+    <span className="contact-link-wrap">
+      <button
+        className="contact-link"
+        type="button"
+        onClick={copyEmail}
+        aria-label={copied ? "Email copied" : `Copy ${email} to clipboard`}
+      >
+        <Mail aria-hidden="true" />
+        <span>{email}</span>
+        <span className="sr-only" aria-live="polite">
+          {copied ? "Email copied to clipboard" : ""}
+        </span>
+        {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+      </button>
+      <span className="copy-toast" data-visible={copied} aria-hidden="true">
+        Copied to clipboard
       </span>
-      {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
-    </button>
+    </span>
   );
 }

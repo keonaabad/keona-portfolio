@@ -201,6 +201,7 @@ export default function Home() {
             KA<span>.</span>
           </a>
           <div className="nav-links">
+            <span className="nav-indicator" aria-hidden="true" />
             {navigation.map(([label, href]) => (
               <a key={href} href={href} data-nav>
                 {label}

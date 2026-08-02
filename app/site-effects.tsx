@@ -20,17 +20,30 @@ export function SiteEffects() {
     const navLinks = [
       ...document.querySelectorAll<HTMLAnchorElement>("[data-nav]"),
     ];
-    const revealItems = [
-      ...document.querySelectorAll<HTMLElement>(
-        "main section:not(#top), .timeline-item, .project-card, .stack-row",
-      ),
+    const navList = document.querySelector<HTMLElement>(".nav-links");
+    const navIndicator = document.querySelector<HTMLElement>(".nav-indicator");
+    const timeline = document.querySelector<HTMLElement>(".timeline");
+    const revealSections = [
+      ...document.querySelectorAll<HTMLElement>("main section:not(#top)"),
     ];
+    const staggerGroups = [
+      [...document.querySelectorAll<HTMLElement>(".timeline-item")],
+      [...document.querySelectorAll<HTMLElement>(".project-card")],
+      [...document.querySelectorAll<HTMLElement>(".stack-row")],
+    ];
+    const revealItems = [revealSections, ...staggerGroups].flat();
     const portrait = document.querySelector<HTMLElement>(
       ".hero-portrait-frame",
     );
     const cards = [...document.querySelectorAll<HTMLElement>(".project-card")];
 
-    revealItems.forEach((item) => item.classList.add("reveal-on-scroll"));
+    revealSections.forEach((item) => item.classList.add("reveal-on-scroll"));
+    staggerGroups.forEach((group) => {
+      group.forEach((item, index) => {
+        item.classList.add("reveal-on-scroll");
+        item.style.transitionDelay = `${Math.min(index, 5) * 70}ms`;
+      });
+    });
     const observer = new IntersectionObserver(
       (entries) =>
         entries.forEach(
@@ -54,6 +67,31 @@ export function SiteEffects() {
       navLinks.forEach((link) =>
         link.toggleAttribute("data-active", link.hash === `#${current}`),
       );
+
+      if (navIndicator && navList) {
+        const activeLink = navLinks.find(
+          (link) => link.hash === `#${current}`,
+        );
+        if (activeLink) {
+          const listRect = navList.getBoundingClientRect();
+          const linkRect = activeLink.getBoundingClientRect();
+          navIndicator.style.transform = `translateX(${
+            linkRect.left - listRect.left
+          }px)`;
+          navIndicator.style.width = `${linkRect.width}px`;
+          navIndicator.style.opacity = "1";
+        } else {
+          navIndicator.style.opacity = "0";
+        }
+      }
+
+      if (timeline) {
+        const rect = timeline.getBoundingClientRect();
+        const passed = window.innerHeight * 0.4 - rect.top;
+        const ratio =
+          rect.height > 0 ? Math.min(1, Math.max(0, passed / rect.height)) : 0;
+        timeline.style.setProperty("--timeline-fill", `${ratio * 100}%`);
+      }
     }
 
     function handleTrackedClick(event: MouseEvent) {
