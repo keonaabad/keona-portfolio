@@ -650,7 +650,14 @@ a:focus-visible {
   padding: 22px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  /* Was space-between: with three equal-height (grid-stretched) cards but
+     unequal content lengths, that redistributes the topline/copy/footer
+     gaps per-card, so a card with more text shifts its own title to a
+     different Y than its siblings' — misaligned across the row. Anchoring
+     from the top and pinning only the footer down (margin-top: auto,
+     below) keeps every card's title position independent of how much
+     text is in any card, including its own. */
+  justify-content: flex-start;
   background: var(--elevated);
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -739,6 +746,7 @@ a:focus-visible {
   align-items: flex-end;
   padding-top: 14px;
   border-top: 1px solid var(--line);
+  margin-top: auto;
 }
 .project-footer .tags {
   max-width: 82%;
@@ -1009,6 +1017,12 @@ a:focus-visible {
   color: var(--muted);
   font-size: clamp(0.95rem, 2vw, 1.12rem);
   line-height: 1.7;
+}
+.modal-project-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
 }
 .modal-project-link {
   display: inline-flex;

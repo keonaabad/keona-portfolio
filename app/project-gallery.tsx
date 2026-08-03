@@ -8,6 +8,123 @@ import { useEffect, useRef, useState } from "react";
 const projects = [
   {
     number: "01",
+    title: "CapyCorp",
+    type: "Multi-agent orchestration platform",
+    description:
+      "Give an AI company a goal in plain language and watch a manager agent plan the work, delegate it to a team of specialist Claude agents, and execute it live in a pixel-art office you can watch in real time.",
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma",
+      "PixiJS",
+      "Claude API",
+    ],
+    status: "Private beta",
+    href: "https://github.com/keonaabad/capycorp",
+    linkLabel: "View source",
+    liveHref: "https://capycorp.vercel.app",
+    liveLinkLabel: "Try it live",
+    role: "Sole builder — architected and implemented the full stack solo, working with Claude Code as an AI pair collaborator throughout: schema design, real agent orchestration, and a hand-built pixel-art rendering engine.",
+    contributions: [
+      {
+        number: "01",
+        title: "Real agent orchestration",
+        copy: "A manager agent breaks a goal into subtasks via forced structured tool-use, then each subtask runs a genuine multi-turn Claude tool-use loop — real web search, a hand-written safe calculator (no eval), text-file generation with persisted deliverables, and structured JSON output.",
+      },
+      {
+        number: "02",
+        title: "State-driven simulation, not an animation",
+        copy: "A strict 12-state client state machine is mirrored exactly by the Postgres schema and rendered through a PixiJS engine I built: hand-drawn per-role pixel-art sprites, multi-room office with doors and waypoint pathing, and a walk-cycle — the frontend never invents progress it hasn't been told about.",
+      },
+      {
+        number: "03",
+        title: "A complete product surface",
+        copy: "Email/password auth, a persistent ChatGPT-style app shell, live polling updates during a task run, an activity timeline reading back real event history, and a real email waitlist gating the public landing page.",
+      },
+    ],
+    architecture:
+      "Next.js (App Router) and TypeScript throughout, with PostgreSQL and Prisma for persistence and Auth.js for email/password sessions. The office simulation runs on PixiJS behind an adapter interface that keeps the rendering layer decoupled from whether it's driven by a local demo script or real backend state. Agent orchestration calls the Claude API directly via the Anthropic SDK, with a real Tavily-backed web search tool alongside the hand-written calculator and file-generation tools.",
+    architectureTags: [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma",
+      "Auth.js",
+      "PixiJS",
+      "Anthropic SDK",
+      "Tavily",
+      "Vitest",
+      "Playwright",
+    ],
+    media: [
+      {
+        src: "/capycorp-office.png",
+        alt: "CapyCorp's pixel-art office showing four AI agents across walled rooms, a deliverables list, and a live activity feed of real tool calls",
+        caption: "The office simulation, mid-task",
+      },
+      {
+        src: "/capycorp-landing.png",
+        alt: "CapyCorp's public landing page with a waitlist signup and an auto-playing live demo",
+        caption: "Public landing page and waitlist",
+      },
+    ],
+  },
+  {
+    number: "02",
+    title: "Font Replacer",
+    type: "Production Figma plugin",
+    description:
+      "A production subscription Figma plugin used by over 1,000 designers to replace font families and styles across their documents.",
+    tags: ["Figma API", "TypeScript", "Subscription software", "Product ops"],
+    status: "Production product",
+    href: "https://www.figma.com/community/plugin/738840446766071906/font-replacer",
+    linkLabel: "View live plugin",
+    liveHref: null,
+    liveLinkLabel: null,
+    role: "Product Operations Lead translating business and customer needs into structured engineering work, coordinating delivery and QA, and validating production outcomes.",
+    contributions: [
+      {
+        number: "01",
+        title: "Product delivery",
+        copy: "Define requirements, acceptance criteria, priorities, and the engineering-to-QA workflows supporting product releases.",
+      },
+      {
+        number: "02",
+        title: "Business intelligence",
+        copy: "Specify and validate reporting across subscription health, product usage, trends, alerts, and forecasting.",
+      },
+      {
+        number: "03",
+        title: "Operational automation",
+        copy: "Coordinate AI-assisted workflows that move work from product definition through implementation, review, and production verification.",
+      },
+    ],
+    architecture:
+      "The plugin runs inside Figma using TypeScript, Preact, and Redux. LemonSqueezy supports subscription licensing, while Amplitude and Sentry provide product analytics and production monitoring. Jest, Storybook, Playwright, and GitHub Actions support testing and delivery.",
+    architectureTags: [
+      "Figma Plugin API",
+      "TypeScript",
+      "Preact",
+      "Redux",
+      "LemonSqueezy",
+      "Amplitude",
+      "Sentry",
+      "Jest",
+      "Storybook",
+      "Playwright",
+      "GitHub Actions",
+    ],
+    media: [
+      {
+        src: "/font-replacer-community.png",
+        alt: "Font Replacer listing on the Figma Community showing the plugin interface",
+        caption: "Live Figma Community product",
+      },
+    ],
+  },
+  {
+    number: "03",
     title: "Run for Your Life",
     type: "Full-stack multiplayer application",
     description:
@@ -16,6 +133,8 @@ const projects = [
     status: "Open source",
     href: "https://github.com/Run-For-Your-Life",
     linkLabel: "View organization",
+    liveHref: null,
+    liveLinkLabel: null,
     role: "Backend and reliability contributor on a six-person capstone team, focused on data features, CI, automated testing, and frontend integration.",
     contributions: [
       {
@@ -64,119 +183,6 @@ const projects = [
         src: "/rfyl-guide.png",
         alt: "Run for Your Life guide explaining player states and territory capture",
         caption: "Gameplay onboarding",
-      },
-    ],
-  },
-  {
-    number: "02",
-    title: "Font Replacer",
-    type: "Production Figma plugin",
-    description:
-      "A production subscription Figma plugin used by over 1,000 designers to replace font families and styles across their documents.",
-    tags: ["Figma API", "TypeScript", "Subscription software", "Product ops"],
-    status: "Production product",
-    href: "https://www.figma.com/community/plugin/738840446766071906/font-replacer",
-    linkLabel: "View live plugin",
-    role: "Product Operations Lead translating business and customer needs into structured engineering work, coordinating delivery and QA, and validating production outcomes.",
-    contributions: [
-      {
-        number: "01",
-        title: "Product delivery",
-        copy: "Define requirements, acceptance criteria, priorities, and the engineering-to-QA workflows supporting product releases.",
-      },
-      {
-        number: "02",
-        title: "Business intelligence",
-        copy: "Specify and validate reporting across subscription health, product usage, trends, alerts, and forecasting.",
-      },
-      {
-        number: "03",
-        title: "Operational automation",
-        copy: "Coordinate AI-assisted workflows that move work from product definition through implementation, review, and production verification.",
-      },
-    ],
-    architecture:
-      "The plugin runs inside Figma using TypeScript, Preact, and Redux. LemonSqueezy supports subscription licensing, while Amplitude and Sentry provide product analytics and production monitoring. Jest, Storybook, Playwright, and GitHub Actions support testing and delivery.",
-    architectureTags: [
-      "Figma Plugin API",
-      "TypeScript",
-      "Preact",
-      "Redux",
-      "LemonSqueezy",
-      "Amplitude",
-      "Sentry",
-      "Jest",
-      "Storybook",
-      "Playwright",
-      "GitHub Actions",
-    ],
-    media: [
-      {
-        src: "/font-replacer-community.png",
-        alt: "Font Replacer listing on the Figma Community showing the plugin interface",
-        caption: "Live Figma Community product",
-      },
-    ],
-  },
-  {
-    number: "03",
-    title: "CapyCorp",
-    type: "Full-stack multi-agent orchestration platform",
-    description:
-      "Give an AI company a goal in plain language and watch a manager agent plan the work, delegate it to a team of specialist Claude agents, and execute it live in a pixel-art office you can watch in real time.",
-    tags: [
-      "Next.js",
-      "TypeScript",
-      "PostgreSQL",
-      "Prisma",
-      "PixiJS",
-      "Claude API",
-    ],
-    status: "Private beta",
-    href: "https://github.com/keonaabad/capycorp",
-    linkLabel: "View source",
-    role: "Sole builder — architected and implemented the full stack solo, working with Claude Code as an AI pair collaborator throughout: schema design, real agent orchestration, and a hand-built pixel-art rendering engine.",
-    contributions: [
-      {
-        number: "01",
-        title: "Real agent orchestration",
-        copy: "A manager agent breaks a goal into subtasks via forced structured tool-use, then each subtask runs a genuine multi-turn Claude tool-use loop — real web search, a hand-written safe calculator (no eval), text-file generation with persisted deliverables, and structured JSON output.",
-      },
-      {
-        number: "02",
-        title: "State-driven simulation, not an animation",
-        copy: "A strict 12-state client state machine is mirrored exactly by the Postgres schema and rendered through a PixiJS engine I built: hand-drawn per-role pixel-art sprites, multi-room office with doors and waypoint pathing, and a walk-cycle — the frontend never invents progress it hasn't been told about.",
-      },
-      {
-        number: "03",
-        title: "A complete product surface",
-        copy: "Email/password auth, a persistent ChatGPT-style app shell, live polling updates during a task run, an activity timeline reading back real event history, and a real email waitlist gating the public landing page.",
-      },
-    ],
-    architecture:
-      "Next.js (App Router) and TypeScript throughout, with PostgreSQL and Prisma for persistence and Auth.js for email/password sessions. The office simulation runs on PixiJS behind an adapter interface that keeps the rendering layer decoupled from whether it's driven by a local demo script or real backend state. Agent orchestration calls the Claude API directly via the Anthropic SDK, with a real Tavily-backed web search tool alongside the hand-written calculator and file-generation tools.",
-    architectureTags: [
-      "Next.js",
-      "TypeScript",
-      "PostgreSQL",
-      "Prisma",
-      "Auth.js",
-      "PixiJS",
-      "Anthropic SDK",
-      "Tavily",
-      "Vitest",
-      "Playwright",
-    ],
-    media: [
-      {
-        src: "/capycorp-office.png",
-        alt: "CapyCorp's pixel-art office showing four AI agents across walled rooms, a deliverables list, and a live activity feed of real tool calls",
-        caption: "The office simulation, mid-task",
-      },
-      {
-        src: "/capycorp-landing.png",
-        alt: "CapyCorp's public landing page with a waitlist signup and an auto-playing live demo",
-        caption: "Public landing page and waitlist",
       },
     ],
   },
@@ -295,15 +301,30 @@ export function ProjectGallery() {
                       </p>
                     </div>
                     {selectedProject.href ? (
-                      <a
-                        className="modal-project-link"
-                        href={selectedProject.href}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        {selectedProject.linkLabel}{" "}
-                        <ArrowUpRight aria-hidden="true" />
-                      </a>
+                      <div className="modal-project-links">
+                        {selectedProject.liveHref ? (
+                          <a
+                            className="modal-project-link"
+                            href={selectedProject.liveHref}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            {selectedProject.liveLinkLabel}{" "}
+                            <ArrowUpRight aria-hidden="true" />
+                          </a>
+                        ) : null}
+                        {selectedProject.href ? (
+                          <a
+                            className="modal-project-link"
+                            href={selectedProject.href}
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            {selectedProject.linkLabel}{" "}
+                            <ArrowUpRight aria-hidden="true" />
+                          </a>
+                        ) : null}
+                      </div>
                     ) : (
                       <span className="modal-coming-soon">
                         Case study coming soon
