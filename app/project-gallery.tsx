@@ -120,19 +120,65 @@ const projects = [
   },
   {
     number: "03",
-    title: "SaaS Intelligence Dashboard",
-    type: "Upcoming build",
+    title: "CapyCorp",
+    type: "Full-stack multi-agent orchestration platform",
     description:
-      "A new portfolio project focused on turning subscription-product data into a clear, useful operating view.",
-    tags: ["Full stack", "SaaS analytics", "Product engineering"],
-    status: "Up next",
-    href: null,
-    linkLabel: null,
-    role: "An upcoming end-to-end build that will be designed and developed after the portfolio foundation is complete.",
-    contributions: [],
-    architecture: null,
-    architectureTags: [],
-    media: [],
+      "Give an AI company a goal in plain language and watch a manager agent plan the work, delegate it to a team of specialist Claude agents, and execute it live in a pixel-art office you can watch in real time.",
+    tags: [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma",
+      "PixiJS",
+      "Claude API",
+    ],
+    status: "Private beta",
+    href: "https://github.com/keonaabad/capycorp",
+    linkLabel: "View source",
+    role: "Sole builder — architected and implemented the full stack solo, working with Claude Code as an AI pair collaborator throughout: schema design, real agent orchestration, and a hand-built pixel-art rendering engine.",
+    contributions: [
+      {
+        number: "01",
+        title: "Real agent orchestration",
+        copy: "A manager agent breaks a goal into subtasks via forced structured tool-use, then each subtask runs a genuine multi-turn Claude tool-use loop — real web search, a hand-written safe calculator (no eval), text-file generation with persisted deliverables, and structured JSON output.",
+      },
+      {
+        number: "02",
+        title: "State-driven simulation, not an animation",
+        copy: "A strict 12-state client state machine is mirrored exactly by the Postgres schema and rendered through a PixiJS engine I built: hand-drawn per-role pixel-art sprites, multi-room office with doors and waypoint pathing, and a walk-cycle — the frontend never invents progress it hasn't been told about.",
+      },
+      {
+        number: "03",
+        title: "A complete product surface",
+        copy: "Email/password auth, a persistent ChatGPT-style app shell, live polling updates during a task run, an activity timeline reading back real event history, and a real email waitlist gating the public landing page.",
+      },
+    ],
+    architecture:
+      "Next.js (App Router) and TypeScript throughout, with PostgreSQL and Prisma for persistence and Auth.js for email/password sessions. The office simulation runs on PixiJS behind an adapter interface that keeps the rendering layer decoupled from whether it's driven by a local demo script or real backend state. Agent orchestration calls the Claude API directly via the Anthropic SDK, with a real Tavily-backed web search tool alongside the hand-written calculator and file-generation tools.",
+    architectureTags: [
+      "Next.js",
+      "TypeScript",
+      "PostgreSQL",
+      "Prisma",
+      "Auth.js",
+      "PixiJS",
+      "Anthropic SDK",
+      "Tavily",
+      "Vitest",
+      "Playwright",
+    ],
+    media: [
+      {
+        src: "/capycorp-office.png",
+        alt: "CapyCorp's pixel-art office showing four AI agents across walled rooms, a deliverables list, and a live activity feed of real tool calls",
+        caption: "The office simulation, mid-task",
+      },
+      {
+        src: "/capycorp-landing.png",
+        alt: "CapyCorp's public landing page with a waitlist signup and an auto-playing live demo",
+        caption: "Public landing page and waitlist",
+      },
+    ],
   },
 ] as const;
 
@@ -312,19 +358,13 @@ export function ProjectGallery() {
                     </div>
                   )}
 
-                  {selectedProject.architecture ? (
-                    <details className="architecture-details">
-                      <summary>Technical architecture</summary>
-                      <div className="architecture-content">
-                        <p>{selectedProject.architecture}</p>
-                        <TagList items={selectedProject.architectureTags} />
-                      </div>
-                    </details>
-                  ) : (
-                    <div className="modal-tags">
-                      <TagList items={selectedProject.tags} />
+                  <details className="architecture-details">
+                    <summary>Technical architecture</summary>
+                    <div className="architecture-content">
+                      <p>{selectedProject.architecture}</p>
+                      <TagList items={selectedProject.architectureTags} />
                     </div>
-                  )}
+                  </details>
                 </div>
               </section>
             </div>,
